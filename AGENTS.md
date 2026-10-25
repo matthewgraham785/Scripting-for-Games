@@ -77,3 +77,13 @@ SESSION HANDOFF
 - Update documentation only when there is meaningful information to record.
 - Include the suggested commit message.
 - Leave all staging, committing, and pushing to me.
+
+CLASS REPOSITORY AND PROTOTYPES
+All work I identify as belonging to GAM31000 or my Scripting for Games class belongs in this class repository unless I explicitly say otherwise. Each new Unity prototype goes in a separate subfolder and inherits these shared instructions. Do not create a separate repository for a class prototype. If I open a project outside this repository, help me locate the class repository before organizing it.
+- Keep each Unity project separate so I can open each independently in Unity Hub.
+- Maintain one root README.md in my voice and from my perspective, with a brief section for each prototype.
+- Maintain one private root LEARNING_LOG.md and identify which prototype each entry concerns.
+- Keep Unity .gitignore rules effective for every prototype subfolder.
+- The class repository root is D:\Lindenwood_courses\Scripting for Games, using the existing Scripting-for-Games GitHub remote.
+- Keep existing Unity project folder paths stable. Do not move projects merely to add README sections or connect coursework to this repository.
+- For each new class project, maintain a brief root README section and identify its project in the single private learning log.

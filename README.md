@@ -1,14 +1,34 @@
-﻿# GAM31000 – Scripting for Games
+# GAM31000 - Scripting for Games
 
-This Unity project contains my coursework for GAM31000 – Scripting for Games in my BA in Game Design program. It documents my journey through the course and the C# scripting I am learning along the way.
+This repository contains my Unity coursework for GAM31000 - Scripting for Games in my BA in Game Design program. It documents my journey through the course and the C# scripting I am learning along the way.
 
 I will update this README after each lesson with what the lesson was intended to teach, what I worked on, and how the scripts in this project connect to those concepts.
 
-## Lesson 1 — Hello World
+## World for Scripting Class
+
+I keep my earlier Unity project in World for Scripting Class/.
+
+### Lesson 1 - Hello World
 
 For this assignment, I created a Hello World script, attached it to a GameObject, and used `Debug.Log` in `Start()` to print "Hello World." in Unity's Console when the scene started. I demonstrated the output to my professor.
 
 The goal was to get our feet wet and start coding: create a C# script, attach it to an object, and see it run. That completed this assignment.
+
+## Prototype 1 for Scripting Class
+
+I keep this Unity prototype in `Prototype 1 For Scripting Class/`, separate from my earlier project. It includes the course starter assets and `Assets/Scenes/Prototype 1.unity`. My `Assets/Scripts/PlayerController.cs` currently has empty `Start()` and `Update()` methods; movement has not been implemented in this script.
+
+I still need to verify import, compilation, and Play mode in Unity. The saved build scene list currently points to `Assets/Scenes/SampleScene.unity`, which is missing from this project. Before building, I need to replace that entry with `Assets/Scenes/Prototype 1.unity` in Unity's Build Profiles scene list.
+
+## Class repository
+
+I keep all my GAM31000 projects in this one GitHub repository. My local repository root is Scripting for Games/. Each Unity project has its own subfolder and its own Unity Hub entry. For each new class prototype, I add a project folder here and a section to this README.
+
+## Opening my projects
+
+I add each project separately in Unity Hub using Add > Add project from disk (or Locate). I select either `World for Scripting Class/` or `Prototype 1 For Scripting Class/` directly inside my Scripting for Games folder, which is the class repository root. Both projects specify Unity 6000.4.0f1. Both projects are back at their original folder paths. I remove outdated nested Hub listings and add these original paths.
+
+I keep shared instructions and this README at the repository root, along with one private, ignored learning log identifying each entry's project.
 
 ## AI assistance
 

@@ -1,18 +1,18 @@
-﻿# Unity generated folders
-/[Ll]ibrary/
-/[Tt]emp/
-/[Oo]bj/
-/[Bb]uild/
-/[Bb]uilds/
-/[Ll]ogs/
-/[Uu]ser[Ss]ettings/
-/[Mm]emoryCaptures/
-/[Rr]ecordings/
+# Unity generated folders
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
 
 # Local IDE settings and generated solutions
-/.vs/
-/.vscode/
-/.idea/
+.vs/
+.vscode/
+.idea/
 *.csproj
 *.sln
 *.slnx
@@ -34,8 +34,17 @@ sysinfo.txt
 # OS files and Unity crash output
 .DS_Store
 Thumbs.db
-/CrashReports/
-/mono_crash.*
+CrashReports/
+mono_crash.*
 
 # Private learning notes (root only)
 /LEARNING_LOG.md
+
+# Generated cache backups kept during troubleshooting
+Library.cache-backup-*/
+
+# Recovery copies and downloaded course reference files
+/.local-recovery/
+/Hello World Script.mp4
+/Scripting Intro.mp4
+/Prototype-1_Starter-Files_U6_20260613_025257.unitypackage
