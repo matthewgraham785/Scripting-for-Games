@@ -26,16 +26,29 @@ I have added vehicle movement and a following camera while working through a tut
 
 This is my save point before the next tutorial part. I still need to check the Console, WASD movement, steering, and camera follow in Unity; Codex reviewed the saved code and scene but did not run compilation or Play mode. The build scene list still points to the missing `Assets/Scenes/SampleScene.unity`. Before building, I need to replace that entry with `Assets/Scenes/Prototype 1.unity` in Build Profiles.
 
+## Challenge 1 for Scripting Class - Plane challenge
+
+I completed the plane challenge using the provided Unity starter packet. I keep the project at `Challenge 1 for Scripting Class/Challenge 1 for Scripting Class/`, using Unity 6000.4.0f1. I open `Assets/Challenge 1/Challenge 1.unity` to play the challenge.
+
+The goals were constant forward movement, up/down arrow controls for pitch, and a camera that follows beside the plane:
+
+- In `PlayerControllerX.cs`, I changed `Vector3.back` to `Vector3.forward`. Movement and rotation both use `Time.fixedDeltaTime` inside `FixedUpdate()`, bringing the movement to a more reasonable speed. The saved scene uses `speed = 10` and `rotationSpeed = 100`.
+- I added `verticalInput` to the rotation calculation so the plane pitches around its local X axis. The script reads `Input.GetAxis("Vertical")`; the input settings support up/down arrows and W/S. I changed Active Input Handling to **Both** after Unity reported an input-system error.
+- I assigned the plane to the **Plane** field on `Main Camera`'s `FollowPlayerX` component to fix an unassigned reference error. The camera follows in `Update()` using the plane position plus a fixed world-space offset. My session notes listed `(10, 0, 0)`, but the saved script currently uses `(30, 0, 5)`.
+- I created `SpinPropeller.cs` to rotate the propeller around its local Z axis in `Update()`, using `Time.deltaTime`. Its saved spin speed is 500 degrees per second.
+
+I tested the challenge in Unity and confirmed that everything works as intended. Codex checked the saved scripts, scene references, and settings for this documentation update; it did not run Unity or change the implementation. The build scene list still selects `Assets/Scenes/SampleScene.unity`, so I need to select the challenge scene in Build Profiles before building. I also need to reconcile the camera offset in my notes with the saved script.
+
 ## Class repository
 
 I keep all my GAM31000 projects in this one GitHub repository. My local repository root is Scripting for Games/. Each Unity project has its own subfolder and its own Unity Hub entry. For each new class prototype, I add a project folder here and a section to this README.
 
 ## Opening my projects
 
-I add each project separately in Unity Hub using Add > Add project from disk (or Locate). I select either `World for Scripting Class/` or `Prototype 1 For Scripting Class/` directly inside my Scripting for Games folder, which is the class repository root. Both projects specify Unity 6000.4.0f1. Both projects are back at their original folder paths. I remove outdated nested Hub listings and add these original paths.
+I add each project separately in Unity Hub using Add > Add project from disk (or Locate). From my Scripting for Games repository root, I select `World for Scripting Class/`, `Prototype 1 For Scripting Class/`, or `Challenge 1 for Scripting Class/Challenge 1 for Scripting Class/`. All three projects specify Unity 6000.4.0f1. I keep the existing folder paths and use a separate Hub entry for each project.
 
 I keep shared instructions and this README at the repository root, along with one private, ignored learning log identifying each entry's project.
 
 ## AI assistance
 
-I use Codex to help review scripting errors and update this README and my private learning log, using the code, lesson materials, and details I provide. For Prototype 1, Codex explained a case-sensitive input-action name mismatch and reviewed the current movement and camera scripts; it did not edit those scripts during this review. I still need to confirm the instructor's AI-use and disclosure requirements. These updates are intended to keep the documentation clear and accurate without claiming understanding or progress I have not demonstrated. My learning log stays local and is excluded from GitHub.
+I use Codex to help review scripting errors and update this README and my private learning log, using the code, lesson materials, and details I provide. For Prototype 1, Codex explained a case-sensitive input-action name mismatch and reviewed the current movement and camera scripts; it did not edit those scripts during this review. For Challenge 1, Codex inspected the saved implementation and updated the documentation from my account of the work and testing; it did not edit the scripts in this session. I still need to confirm the instructor's AI-use and disclosure requirements. These updates are intended to keep the documentation clear and accurate without claiming understanding or progress I have not demonstrated. My learning log stays local and is excluded from GitHub.
