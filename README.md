@@ -16,9 +16,15 @@ The goal was to get our feet wet and start coding: create a C# script, attach it
 
 ## Prototype 1 for Scripting Class
 
-I keep this Unity prototype in `Prototype 1 For Scripting Class/`, separate from my earlier project. It includes the course starter assets and `Assets/Scenes/Prototype 1.unity`. My `Assets/Scripts/PlayerController.cs` currently has empty `Start()` and `Update()` methods; movement has not been implemented in this script.
+I keep this Unity prototype in `Prototype 1 For Scripting Class/`, separate from my earlier project. It uses Unity 6000.4.0f1, the course starter assets, and `Assets/Scenes/Prototype 1.unity`.
 
-I still need to verify import, compilation, and Play mode in Unity. The saved build scene list currently points to `Assets/Scenes/SampleScene.unity`, which is missing from this project. Before building, I need to replace that entry with `Assets/Scenes/Prototype 1.unity` in Unity's Build Profiles scene list.
+I have added vehicle movement and a following camera while working through a tutorial:
+
+- `PlayerController.cs` enables an Input System action in `Start()` and reads its `Vector2` value in `Update()`. W/S moves the vehicle forward/backward along its local Z axis, and A/D rotates it around its local Y axis. Both movements use `Time.deltaTime`.
+- The saved scene has a WASD 2D Vector binding on `MoveAction`, with `speed` and `turnSpeed` both set to 5 in the Inspector.
+- `FollowPlayer.cs` is attached to `Main Camera`, with its `player` field assigned to the vehicle. It updates the camera position in `LateUpdate()` using a fixed world-space offset of `(0, 5, -10)`.
+
+This is my save point before the next tutorial part. I still need to check the Console, WASD movement, steering, and camera follow in Unity; Codex reviewed the saved code and scene but did not run compilation or Play mode. The build scene list still points to the missing `Assets/Scenes/SampleScene.unity`. Before building, I need to replace that entry with `Assets/Scenes/Prototype 1.unity` in Build Profiles.
 
 ## Class repository
 
@@ -32,4 +38,4 @@ I keep shared instructions and this README at the repository root, along with on
 
 ## AI assistance
 
-I use Codex to help double-check and update this README and my private learning log, using the lesson materials and details I provide. These updates are intended to keep the documentation clear and accurate without claiming understanding or progress I have not demonstrated. My learning log stays local and is excluded from GitHub.
+I use Codex to help review scripting errors and update this README and my private learning log, using the code, lesson materials, and details I provide. For Prototype 1, Codex explained a case-sensitive input-action name mismatch and reviewed the current movement and camera scripts; it did not edit those scripts during this review. I still need to confirm the instructor's AI-use and disclosure requirements. These updates are intended to keep the documentation clear and accurate without claiming understanding or progress I have not demonstrated. My learning log stays local and is excluded from GitHub.
