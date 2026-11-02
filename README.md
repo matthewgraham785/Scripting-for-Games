@@ -39,16 +39,24 @@ The goals were constant forward movement, up/down arrow controls for pitch, and 
 
 I tested the challenge in Unity and confirmed that everything works as intended. Codex checked the saved scripts, scene references, and settings for this documentation update; it did not run Unity or change the implementation. The build scene list still selects `Assets/Scenes/SampleScene.unity`, so I need to select the challenge scene in Build Profiles before building. I also need to reconcile the camera offset in my notes with the saved script.
 
+## Prototype 2 for Scripting Class
+
+I keep this project in `Prototype 2 For Scripting Class/Prototype 2 For Scripting for Games/`, using Unity 6000.4.0f1. I open `Assets/Scenes/Prototype 2.unity`.
+
+I imported the course starter assets and added a farmer, a steak, two cows, and a dog to the scene. This is my initial scene setup; I have not started writing gameplay scripts for this prototype.
+
+The project has reported package-file path errors. Codex found that the reported files exist and their paths are 260–271 characters long, making path length the leading explanation, but a fix has not been verified. I still need to check the Console and scene in Unity. Before building, I also need to replace the `Assets/Scenes/SampleScene.unity` entry in Build Profiles with `Assets/Scenes/Prototype 2.unity`.
+
 ## Class repository
 
 I keep all my GAM31000 projects in this one GitHub repository. My local repository root is Scripting for Games/. Each Unity project has its own subfolder and its own Unity Hub entry. For each new class prototype, I add a project folder here and a section to this README.
 
 ## Opening my projects
 
-I add each project separately in Unity Hub using Add > Add project from disk (or Locate). From my Scripting for Games repository root, I select `World for Scripting Class/`, `Prototype 1 For Scripting Class/`, or `Challenge 1 for Scripting Class/Challenge 1 for Scripting Class/`. All three projects specify Unity 6000.4.0f1. I keep the existing folder paths and use a separate Hub entry for each project.
+I add each project separately in Unity Hub using Add > Add project from disk (or Locate). From my Scripting for Games repository root, I select `World for Scripting Class/`, `Prototype 1 For Scripting Class/`, or `Challenge 1 for Scripting Class/Challenge 1 for Scripting Class/`. For Prototype 2, I select `Prototype 2 For Scripting Class/Prototype 2 For Scripting for Games/`. All four projects specify Unity 6000.4.0f1. I keep the existing folder paths and use a separate Hub entry for each project.
 
 I keep shared instructions and this README at the repository root, along with one private, ignored learning log identifying each entry's project.
 
 ## AI assistance
 
-I use Codex to help review scripting errors and update this README and my private learning log, using the code, lesson materials, and details I provide. For Prototype 1, Codex explained a case-sensitive input-action name mismatch and reviewed the current movement and camera scripts; it did not edit those scripts during this review. For Challenge 1, Codex inspected the saved implementation and updated the documentation from my account of the work and testing; it did not edit the scripts in this session. I still need to confirm the instructor's AI-use and disclosure requirements. These updates are intended to keep the documentation clear and accurate without claiming understanding or progress I have not demonstrated. My learning log stays local and is excluded from GitHub.
+I use Codex to help review scripting errors and update this README and my private learning log, using the code, lesson materials, and details I provide. For Prototype 1, Codex explained a case-sensitive input-action name mismatch and reviewed the current movement and camera scripts; it did not edit those scripts during this review. For Challenge 1, Codex inspected the saved implementation and updated the documentation from my account of the work and testing; it did not edit the scripts in this session. For Prototype 2, I placed the scene objects myself. Codex helped investigate import errors, review the saved scene and Git exclusions, and update the documentation; it did not write gameplay code or change the scene. I am upfront about how I use AI assistance and follow the course AI-use rules. These updates are intended to keep the documentation clear and accurate without claiming understanding or progress I have not demonstrated. My learning log stays local and is excluded from GitHub.
