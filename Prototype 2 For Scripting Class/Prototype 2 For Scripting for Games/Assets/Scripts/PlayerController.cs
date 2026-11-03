@@ -7,14 +7,18 @@ public class PlayerController : MonoBehaviour
     public Vector2 moveInput;
     public float moveSpeed = 10.0f;
     public float xRange = 10.0f;
+    public GameObject projectilePrefab;
+    public InputAction fireAction;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         moveAction.Enable();
+        fireAction.Enable();
     }
 
     // Update is called once per frame
     void Update()
+        //Keep the player in bounds
     {   if (transform.position.x < -xRange)
         {
             transform.position = new Vector3(-xRange, transform.position.y, transform.position.z);
@@ -22,6 +26,10 @@ public class PlayerController : MonoBehaviour
         if (transform.position.x > xRange)
         {
             transform.position = new Vector3(xRange, transform.position.y, transform.position.z);
+        }
+        if (fireAction.triggered)
+        {
+            Instantiate(projectilePrefab, transform.position, transform.rotation);
         }
 
         moveInput = moveAction.ReadValue<Vector2>();

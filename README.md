@@ -43,13 +43,15 @@ I tested the challenge in Unity and confirmed that everything works as intended.
 
 I keep this project in `Prototype 2 For Scripting Class/Prototype 2 For Scripting for Games/`, using Unity 6000.4.0f1. I open `Assets/Scenes/Prototype 2.unity`.
 
-I imported the course starter assets and added a farmer, a steak, two cows, and a dog to the scene. I now have a `PlayerController.cs` component on the farmer, with a Move action bound to the arrow keys.
+I imported the course starter assets and added a farmer, a steak, two cows, and a dog to the scene. I have added player movement, steak launching, moving animal and projectile prefabs, and cleanup when objects leave the play area.
 
-- `Start()` enables the input action. `Update()` reads a `Vector2` and uses its X value for left/right movement, scaled by `Time.deltaTime`. Up/down are bound but do not move the farmer.
-- The script defaults to `moveSpeed = 10` and `xRange = 10`. It checks the player's X position against -10 and 10 before moving, so holding movement at an edge can leave the player slightly beyond the boundary each frame.
+- `PlayerController.cs` enables the Move and Fire input actions in `Start()`. In `Update()`, the left/right arrows move the farmer using the X value of a `Vector2`, scaled by `Time.deltaTime`. Up/down are bound but do not move the farmer. The saved movement speed is 10, with an X range of -10 to 10. The boundary checks happen before movement, so holding an arrow at an edge can leave the player slightly beyond the limit each frame.
+- Space triggers the Fire action and creates a copy of the assigned `Steak` prefab at the farmer's position and rotation using `Instantiate()`.
+- I keep `Steak`, `Brown_Cow`, `White_Cow`, and `Dog` prefabs in `Assets/Prefabs/`. Each has `MoveForward.cs`, which moves it along its local forward axis in `Update()` using `Time.deltaTime`. The steak's saved speed is 40; each animal's saved speed is 5.
+- Each of those prefabs also has `DestroyOutOfBounds.cs`. It calls `Destroy(gameObject)` when the object's world Z position is greater than 30 or less than -10, removing objects after they leave that area.
 - Active Input Handling is set to **Both**.
 
-Codex reviewed the saved script, scene references, and settings for this update without editing gameplay code. Compilation and Play mode were not run. I still need to check the Console, confirm left/right movement, and test both boundaries in Unity.
+Codex reviewed the saved scripts, scene, and prefab references for this documentation update without editing gameplay code. Compilation and Play mode were not run. I still need to check the Console, left/right movement and boundaries, Space launching steaks, animal movement, and object cleanup at both Z limits in Unity.
 
 The project has reported package-file path errors. Codex found that the reported files exist and their paths are 260–271 characters long, making path length the leading explanation, but a fix has not been verified. I still need to check the Console and scene in Unity. Before building, I also need to replace the `Assets/Scenes/SampleScene.unity` entry in Build Profiles with `Assets/Scenes/Prototype 2.unity`.
 
