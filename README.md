@@ -43,7 +43,13 @@ I tested the challenge in Unity and confirmed that everything works as intended.
 
 I keep this project in `Prototype 2 For Scripting Class/Prototype 2 For Scripting for Games/`, using Unity 6000.4.0f1. I open `Assets/Scenes/Prototype 2.unity`.
 
-I imported the course starter assets and added a farmer, a steak, two cows, and a dog to the scene. This is my initial scene setup; I have not started writing gameplay scripts for this prototype.
+I imported the course starter assets and added a farmer, a steak, two cows, and a dog to the scene. I now have a `PlayerController.cs` component on the farmer, with a Move action bound to the arrow keys.
+
+- `Start()` enables the input action. `Update()` reads a `Vector2` and uses its X value for left/right movement, scaled by `Time.deltaTime`. Up/down are bound but do not move the farmer.
+- The script defaults to `moveSpeed = 10` and `xRange = 10`. It checks the player's X position against -10 and 10 before moving, so holding movement at an edge can leave the player slightly beyond the boundary each frame.
+- Active Input Handling is set to **Both**.
+
+Codex reviewed the saved script, scene references, and settings for this update without editing gameplay code. Compilation and Play mode were not run. I still need to check the Console, confirm left/right movement, and test both boundaries in Unity.
 
 The project has reported package-file path errors. Codex found that the reported files exist and their paths are 260–271 characters long, making path length the leading explanation, but a fix has not been verified. I still need to check the Console and scene in Unity. Before building, I also need to replace the `Assets/Scenes/SampleScene.unity` entry in Build Profiles with `Assets/Scenes/Prototype 2.unity`.
 
