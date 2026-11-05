@@ -7,24 +7,21 @@ public class SpawnManager : MonoBehaviour
     public InputAction spawnAction;
     private float spawnRangeX = 20;
     private float spawnRangeZ = 20;
+    private float startDelay = 2;
+    private float spawnInterval = 1.5f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        spawnAction.Enable();
+        InvokeRepeating("SpawnRandomAnimal", startDelay, spawnInterval);
+        
     }
 
     // Update is called once per frame
-    void Update()
+    void SpawnRandomAnimal()
     {
-        if (Input.GetKeyDown(KeyCode.S))
-        {
-            //Randomly generate animal index and spawn position
-            Vector3 spawnPosition = new Vector3(
-                Random.Range(-spawnRangeX, spawnRangeX),
-                0, spawnRangeZ);
-                int animalIndex = Random.Range(0, animalPrefab.Length);
-            Instantiate(animalPrefab[animalIndex], spawnPosition, animalPrefab[animalIndex].transform.rotation);
+       int animalIndex = Random.Range(0, animalPrefab.Length);
+            Vector3 spawnpos = new Vector3(Random.Range(-spawnRangeX, spawnRangeX), 0, spawnRangeZ);
+            Instantiate(animalPrefab[animalIndex], spawnpos, animalPrefab[animalIndex].transform.rotation);
         }
         
     }
-}
