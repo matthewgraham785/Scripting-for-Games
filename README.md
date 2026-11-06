@@ -57,17 +57,29 @@ Codex reviewed the saved scripts, scene, and prefab references for this document
 
 The project has reported package-file path errors. Codex found that the reported files exist and their paths are 260–271 characters long, making path length the leading explanation, but a fix has not been verified. I still need to check the Console and scene in Unity. Before building, I also need to replace the `Assets/Scenes/SampleScene.unity` entry in Build Profiles with `Assets/Scenes/Prototype 2.unity`.
 
+## Challenge 2 for Scripting Class - Dogs and balls
+
+I completed Challenge 2 using the course starter assets. I keep this project in `Challenge 2 For Scripting Class/Challenge 2 For Scripting Class/`, using Unity 6000.4.0f1. I open `Assets/Challenge 2/Challenge 2.unity`.
+
+- Space launches the assigned dog prefab through `PlayerControllerX.cs`. The Fire input action uses the Input System, with a one-second cooldown between launches.
+- `SpawnManagerX.cs` spawns a random ball prefab after one second, then schedules each next ball after a random delay of 3 to 5 seconds. Balls spawn at Y = 30, Z = 0, and a random X between -22 and 7.
+- `MoveForwardX.cs` moves objects along their local forward axis using `Time.deltaTime`. The dog prefab has a saved speed of 30.
+- `DetectCollisionsX.cs` destroys the object carrying the script when another collider enters its trigger, without filtering by object type.
+- `DestroyOutOfBoundsX.cs` removes objects when X is below -30 or Y is below -5, cleaning up dogs and missed balls.
+
+Codex reviewed the saved scripts, scene, prefabs, and Unity version for this documentation update without changing gameplay code. It did not run compilation or Play mode or verify completion against a supplied rubric. Before building, I need to replace `Assets/Scenes/SampleScene.unity` in Build Profiles with `Assets/Challenge 2/Challenge 2.unity`. A final Unity check should cover the Console, Space input and cooldown, random spawning, collisions, and cleanup.
+
 ## Class repository
 
 I keep all my GAM31000 projects in this one GitHub repository. My local repository root is Scripting for Games/. Each Unity project has its own subfolder and its own Unity Hub entry. For each new class prototype, I add a project folder here and a section to this README.
 
 ## Opening my projects
 
-I add each project separately in Unity Hub using Add > Add project from disk (or Locate). From my Scripting for Games repository root, I select `World for Scripting Class/`, `Prototype 1 For Scripting Class/`, or `Challenge 1 for Scripting Class/Challenge 1 for Scripting Class/`. For Prototype 2, I select `Prototype 2 For Scripting Class/Prototype 2 For Scripting for Games/`. All four projects specify Unity 6000.4.0f1. I keep the existing folder paths and use a separate Hub entry for each project.
+I add each project separately in Unity Hub using Add > Add project from disk (or Locate). From my Scripting for Games repository root, I select `World for Scripting Class/`, `Prototype 1 For Scripting Class/`, or `Challenge 1 for Scripting Class/Challenge 1 for Scripting Class/`. For Prototype 2, I select `Prototype 2 For Scripting Class/Prototype 2 For Scripting for Games/`. For Challenge 2, I select `Challenge 2 For Scripting Class/Challenge 2 For Scripting Class/`. All five projects specify Unity 6000.4.0f1. I keep the existing folder paths and use a separate Hub entry for each project.
 
 I keep shared instructions and this README at the repository root, along with one private, ignored learning log identifying each entry's project.
 
 ## AI assistance
 
-I use Codex to help review scripting errors and update this README and my private learning log, using the code, lesson materials, and details I provide. For Prototype 1, Codex explained a case-sensitive input-action name mismatch and reviewed the current movement and camera scripts; it did not edit those scripts during this review. For Prototype 2, Codex explained an undeclared `animalIndex` error and reviewed the corrected spawning script and scene assignments; it did not write or edit gameplay code in that session. For Challenge 1, Codex inspected the saved implementation and updated the documentation from my account of the work and testing; it did not edit the scripts in this session. For the latest Prototype 2 update, Codex explained a mismatched spawn-position name, an extra closing parenthesis, a missing space in a field declaration, and an incomplete method declaration. It reviewed the saved spawning and collision changes and updated documentation without editing gameplay code. These updates are intended to keep the documentation clear and accurate without claiming understanding or progress I have not demonstrated. My learning log stays local and is excluded from GitHub.
+I use Codex to help review scripting errors and update this README and my private learning log, using the code, lesson materials, and details I provide. For Prototype 1, Codex explained a case-sensitive input-action name mismatch and reviewed the current movement and camera scripts; it did not edit those scripts during this review. For Prototype 2, Codex explained an undeclared `animalIndex` error and reviewed the corrected spawning script and scene assignments; it did not write or edit gameplay code in that session. For Challenge 1, Codex inspected the saved implementation and updated the documentation from my account of the work and testing; it did not edit the scripts in this session. For the latest Prototype 2 update, Codex explained a mismatched spawn-position name, an extra closing parenthesis, a missing space in a field declaration, and an incomplete method declaration. It reviewed the saved spawning and collision changes and updated documentation without editing gameplay code. These updates are intended to keep the documentation clear and accurate without claiming understanding or progress I have not demonstrated. For Challenge 2, Codex reviewed the saved project and documented my completion report without changing gameplay code or running Unity. My learning log stays local and is excluded from GitHub.
 
