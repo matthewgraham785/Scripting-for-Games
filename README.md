@@ -69,13 +69,26 @@ I completed Challenge 2 using the course starter assets. I keep this project in 
 
 Codex reviewed the saved scripts, scene, prefabs, and Unity version for this documentation update without changing gameplay code. It did not run compilation or Play mode or verify completion against a supplied rubric. Before building, I need to replace `Assets/Scenes/SampleScene.unity` in Build Profiles with `Assets/Challenge 2/Challenge 2.unity`. A final Unity check should cover the Console, Space input and cooldown, random spawning, collisions, and cleanup.
 
+## Mod The Cube V1
+
+I keep this project in `Mod The Cube V1/Mod The Cube V1/`, using Unity 6000.4.0f1. I open `Assets/ModTheCube/Scene.unity`.
+
+I added rotation, blinking, and random color changes to the cube:
+
+- `Assets/ModTheCube/Cube.cs` sets the starting position to `(3, 4, 1)` and local scale to `(1.3, 1.3, 1.3)` in `Start()`. It sets the assigned renderer's material color to RGBA `(0.5, 1, 0.3, 0.4)`.
+- `Update()` rotates the cube using `rotationSpeed * Time.deltaTime`. The saved scene sets rotation speed to `(40, 40, 40)` degrees per second, overriding the script default of `(10, 0, 0)`.
+- A timer toggles the MeshRenderer on and off every second in the saved scene. Its `blinkInterval` Inspector value is 1, overriding the script default of 2. Rotation continues while the cube is hidden.
+- Each time the renderer turns back on, the script chooses random red, green, and blue values between 0 and 1 and sets alpha to 1. The initial color uses alpha 0.4; later colors use full opacity. The saved material uses a transparent surface, and the scene has the script's `Renderer` reference assigned.
+
+There are no player controls in this script. Codex reviewed the saved code, scene, material, Unity version, and build settings and updated documentation without changing gameplay code. Compilation and Play mode were not run. I still need to check the Console, starting position and scale, initial transparency, rotation on all three axes, one-second visibility changes, and random colors when the cube reappears. Before building, I need to replace `Assets/Scenes/SampleScene.unity` with `Assets/ModTheCube/Scene.unity` in Build Profiles.
+
 ## Class repository
 
 I keep all my GAM31000 projects in this one GitHub repository. My local repository root is Scripting for Games/. Each Unity project has its own subfolder and its own Unity Hub entry. For each new class prototype, I add a project folder here and a section to this README.
 
 ## Opening my projects
 
-I add each project separately in Unity Hub using Add > Add project from disk (or Locate). From my Scripting for Games repository root, I select `World for Scripting Class/`, `Prototype 1 For Scripting Class/`, or `Challenge 1 for Scripting Class/Challenge 1 for Scripting Class/`. For Prototype 2, I select `Prototype 2 For Scripting Class/Prototype 2 For Scripting for Games/`. For Challenge 2, I select `Challenge 2 For Scripting Class/Challenge 2 For Scripting Class/`. All five projects specify Unity 6000.4.0f1. I keep the existing folder paths and use a separate Hub entry for each project.
+I add each project separately in Unity Hub using Add > Add project from disk (or Locate). From my Scripting for Games repository root, I select `World for Scripting Class/`, `Prototype 1 For Scripting Class/`, or `Challenge 1 for Scripting Class/Challenge 1 for Scripting Class/`. For Prototype 2, I select `Prototype 2 For Scripting Class/Prototype 2 For Scripting for Games/`. For Challenge 2, I select `Challenge 2 For Scripting Class/Challenge 2 For Scripting Class/`. For Mod The Cube V1, I select `Mod The Cube V1/Mod The Cube V1/`. All six projects listed here specify Unity 6000.4.0f1. I keep the existing folder paths and use a separate Hub entry for each project.
 
 I keep shared instructions and this README at the repository root, along with one private, ignored learning log identifying each entry's project.
 
