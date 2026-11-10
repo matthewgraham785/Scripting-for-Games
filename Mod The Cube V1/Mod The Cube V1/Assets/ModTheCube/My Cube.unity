@@ -246,7 +246,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Renderer: {fileID: 187565533}
   rotationSpeed: {x: 40, y: 40, z: 40}
-  blinkInterval: 1
+  blinkInterval: 2
 --- !u!1 &705507993
 GameObject:
   m_ObjectHideFlags: 0

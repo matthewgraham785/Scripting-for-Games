@@ -82,13 +82,25 @@ I added rotation, blinking, and random color changes to the cube:
 
 There are no player controls in this script. Codex reviewed the saved code, scene, material, Unity version, and build settings and updated documentation without changing gameplay code. Compilation and Play mode were not run. I still need to check the Console, starting position and scale, initial transparency, rotation on all three axes, one-second visibility changes, and random colors when the cube reappears. Before building, I need to replace `Assets/Scenes/SampleScene.unity` with `Assets/ModTheCube/Scene.unity` in Build Profiles.
 
+## Prototype 3 for Scripting Class
+
+I keep this project in `Prototype 3 For Scripting Class/Prototype 3 For Scripting Class/`, using Unity 6000.4.0f1. I open `Assets/Scenes/Prototype 3.unity`.
+
+I have added jumping, a moving background, and automatic obstacle spawning:
+
+- `PlayerController.cs` enables the Jump input action in `Start()`. Space applies an upward impulse to the player's Rigidbody when `isGrounded` is true. Jump force is 10 in the saved scene, and `gravityModifier` is 1.75. `Start()` multiplies global physics gravity by that value. Jumping sets `isGrounded` to false; `OnCollisionEnter()` sets it back to true on any collision, without checking whether I landed on the ground.
+- `MoveLeft.cs` moves objects left along their local X axis in `Update()`, using `Time.deltaTime`. The saved Background speed is 2, and the Obstacle prefab speed is 15, overriding the script default of 30.
+- `SpawnManager.cs` uses `InvokeRepeating()` to call `SpawnObstacle()` after two seconds and every two seconds afterward. It creates the assigned `Assets/Prefabs/Obstacle.prefab` at `(25, 0, 0)` using the prefab's rotation. The prefab has a Mesh Renderer, Box Collider, Rigidbody, and MoveLeft component.
+
+The obstacles initially spawned outside the camera view and stayed there because the prefab was missing MoveLeft. Codex identified the missing component, I added it in Unity, and I confirmed that the fix worked. Codex reviewed the saved scripts, scene, and prefab and updated documentation without editing gameplay code or running Unity. I still need to check Space jumping, landing, spawn timing, and the Console together in Play mode. Background looping, obstacle cleanup, and game-over behavior are not implemented yet. Before building, I need to replace `Assets/Scenes/SampleScene.unity` in Build Profiles with `Assets/Scenes/Prototype 3.unity`.
+
 ## Class repository
 
 I keep all my GAM31000 projects in this one GitHub repository. My local repository root is Scripting for Games/. Each Unity project has its own subfolder and its own Unity Hub entry. For each new class prototype, I add a project folder here and a section to this README.
 
 ## Opening my projects
 
-I add each project separately in Unity Hub using Add > Add project from disk (or Locate). From my Scripting for Games repository root, I select `World for Scripting Class/`, `Prototype 1 For Scripting Class/`, or `Challenge 1 for Scripting Class/Challenge 1 for Scripting Class/`. For Prototype 2, I select `Prototype 2 For Scripting Class/Prototype 2 For Scripting for Games/`. For Challenge 2, I select `Challenge 2 For Scripting Class/Challenge 2 For Scripting Class/`. For Mod The Cube V1, I select `Mod The Cube V1/Mod The Cube V1/`. All six projects listed here specify Unity 6000.4.0f1. I keep the existing folder paths and use a separate Hub entry for each project.
+I add each project separately in Unity Hub using Add > Add project from disk (or Locate). From my Scripting for Games repository root, I select `World for Scripting Class/`, `Prototype 1 For Scripting Class/`, or `Challenge 1 for Scripting Class/Challenge 1 for Scripting Class/`. For Prototype 2, I select `Prototype 2 For Scripting Class/Prototype 2 For Scripting for Games/`. For Challenge 2, I select `Challenge 2 For Scripting Class/Challenge 2 For Scripting Class/`. For Mod The Cube V1, I select `Mod The Cube V1/Mod The Cube V1/`. For Prototype 3, I select `Prototype 3 For Scripting Class/Prototype 3 For Scripting Class/`. All seven projects listed here specify Unity 6000.4.0f1. I keep the existing folder paths and use a separate Hub entry for each project.
 
 I keep shared instructions and this README at the repository root, along with one private, ignored learning log identifying each entry's project.
 
