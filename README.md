@@ -86,13 +86,17 @@ There are no player controls in this script. Codex reviewed the saved code, scen
 
 I keep this project in `Prototype 3 For Scripting Class/Prototype 3 For Scripting Class/`, using Unity 6000.4.0f1. I open `Assets/Scenes/Prototype 3.unity`.
 
-I have added jumping, a moving background, and automatic obstacle spawning:
+I have added jumping, a repeating background, automatic obstacle spawning, and collision-based game-over behavior:
 
-- `PlayerController.cs` enables the Jump input action in `Start()`. Space applies an upward impulse to the player's Rigidbody when `isGrounded` is true. Jump force is 10 in the saved scene, and `gravityModifier` is 1.75. `Start()` multiplies global physics gravity by that value. Jumping sets `isGrounded` to false; `OnCollisionEnter()` sets it back to true on any collision, without checking whether I landed on the ground.
-- `MoveLeft.cs` moves objects left along their local X axis in `Update()`, using `Time.deltaTime`. The saved Background speed is 2, and the Obstacle prefab speed is 15, overriding the script default of 30.
+- `PlayerController.cs` enables the Jump input action in `Start()`. Space applies an upward impulse to the player's Rigidbody when `isGrounded` is true. Jump force is 10 in the saved scene, and `gravityModifier` is 1.75. `Start()` multiplies global physics gravity by that value. Jumping sets `isGrounded` to false; only a collision with an object tagged `Ground` sets it back to true.
+- Colliding with an object tagged `Obstacle` sets `gameOver` to true and prints "Game Over!!!" in the Console. The Ground scene object and Obstacle prefab have the matching tags, which are defined in the project settings. The message can print again on later collisions after game over.
+- `MoveLeft.cs` finds the object named `Player` and reads its `PlayerController.gameOver` value. It moves objects left along their local X axis using `Time.deltaTime` while game over is false. The saved Background speed is 2, and the Obstacle prefab speed is 15, overriding the script default of 30. Both stop moving after an obstacle collision.
+- `RepeatBackground.cs` is attached to `Background` alongside a Box Collider. In `Start()`, it stores the starting position and half the collider's X size. In `Update()`, it resets the background to its starting position after it moves left beyond that distance. The saved collider width is about 112.8, giving a repeat distance of about 56.4 units.
 - `SpawnManager.cs` uses `InvokeRepeating()` to call `SpawnObstacle()` after two seconds and every two seconds afterward. It creates the assigned `Assets/Prefabs/Obstacle.prefab` at `(25, 0, 0)` using the prefab's rotation. The prefab has a Mesh Renderer, Box Collider, Rigidbody, and MoveLeft component.
 
-The obstacles initially spawned outside the camera view and stayed there because the prefab was missing MoveLeft. Codex identified the missing component, I added it in Unity, and I confirmed that the fix worked. Codex reviewed the saved scripts, scene, and prefab and updated documentation without editing gameplay code or running Unity. I still need to check Space jumping, landing, spawn timing, and the Console together in Play mode. Background looping, obstacle cleanup, and game-over behavior are not implemented yet. Before building, I need to replace `Assets/Scenes/SampleScene.unity` in Build Profiles with `Assets/Scenes/Prototype 3.unity`.
+The obstacles initially spawned outside the camera view and stayed there because the prefab was missing MoveLeft. Codex identified the missing component, I added it in Unity, and I confirmed that the fix worked.
+
+Game over currently stops leftward movement, but spawning continues and Space can still trigger a jump when grounded. Obstacle cleanup is not implemented, so obstacles accumulate. Codex reviewed the saved changes and updated documentation without changing gameplay code or running compilation or Play mode. I still need to check Space jumping and landing, obstacle collisions and the Console message, stopped movement, continued spawning after game over, and a full background loop for visible seams in Unity. Before building, I need to replace `Assets/Scenes/SampleScene.unity` in Build Profiles with `Assets/Scenes/Prototype 3.unity`.
 
 ## Class repository
 
