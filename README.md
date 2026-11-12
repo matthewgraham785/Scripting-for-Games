@@ -84,19 +84,18 @@ There are no player controls in this script. Codex reviewed the saved code, scen
 
 ## Prototype 3 for Scripting Class
 
-I keep this project in `Prototype 3 For Scripting Class/Prototype 3 For Scripting Class/`, using Unity 6000.4.0f1. I open `Assets/Scenes/Prototype 3.unity`.
+I completed Prototype 3 and am ready to move on to the challenge. I keep this project in `Prototype 3 For Scripting Class/Prototype 3 For Scripting Class/`, using Unity 6000.4.0f1. I open `Assets/Scenes/Prototype 3.unity`.
 
-I have added jumping, a repeating background, automatic obstacle spawning, and collision-based game-over behavior:
+- Space makes the player jump while grounded and before game over. `PlayerController.cs` uses an Input System action and applies an upward Rigidbody impulse. The saved jump force is 500, and `Start()` multiplies global physics gravity by `gravityModifier`, set to 1.75. Colliding with an object tagged `Ground` allows another jump.
+- Jumping triggers the Animator's `Jump_trig`, stops the dirt particles, and plays the assigned jump sound through the player's Audio Source. Landing starts the dirt particles again.
+- Hitting an object tagged `Obstacle` sets `gameOver`, plays the explosion particles and crash sound, and sets `Death_b` to true and `DeathType_int` to 1 for the death animation. The script also prints "Game Over!!!" in the Console.
+- `MoveLeft.cs` moves the background and obstacles left using `Time.deltaTime` until game over. The saved Background speed is 2 and the Obstacle prefab speed is 15. Obstacles are destroyed after passing X = -15 while gameplay is running.
+- `RepeatBackground.cs` resets Background to its starting position after it travels half its Box Collider width, about 56.4 units, to repeat the scenery.
+- `SpawnManager.cs` creates the assigned `Assets/Prefabs/Obstacle.prefab` at `(25, 0, 0)` after two seconds and every two seconds afterward. Its game-over check prevents new obstacles after a crash. Jumping and leftward movement also stop after game over.
 
-- `PlayerController.cs` enables the Jump input action in `Start()`. Space applies an upward impulse to the player's Rigidbody when `isGrounded` is true. Jump force is 10 in the saved scene, and `gravityModifier` is 1.75. `Start()` multiplies global physics gravity by that value. Jumping sets `isGrounded` to false; only a collision with an object tagged `Ground` sets it back to true.
-- Colliding with an object tagged `Obstacle` sets `gameOver` to true and prints "Game Over!!!" in the Console. The Ground scene object and Obstacle prefab have the matching tags, which are defined in the project settings. The message can print again on later collisions after game over.
-- `MoveLeft.cs` finds the object named `Player` and reads its `PlayerController.gameOver` value. It moves objects left along their local X axis using `Time.deltaTime` while game over is false. The saved Background speed is 2, and the Obstacle prefab speed is 15, overriding the script default of 30. Both stop moving after an obstacle collision.
-- `RepeatBackground.cs` is attached to `Background` alongside a Box Collider. In `Start()`, it stores the starting position and half the collider's X size. In `Update()`, it resets the background to its starting position after it moves left beyond that distance. The saved collider width is about 112.8, giving a repeat distance of about 56.4 units.
-- `SpawnManager.cs` uses `InvokeRepeating()` to call `SpawnObstacle()` after two seconds and every two seconds afterward. It creates the assigned `Assets/Prefabs/Obstacle.prefab` at `(25, 0, 0)` using the prefab's rotation. The prefab has a Mesh Renderer, Box Collider, Rigidbody, and MoveLeft component.
+Codex helped troubleshoot obstacle movement, particle references, and the missing player Audio Source, then reviewed the saved scripts and scene for this documentation update. It did not write or edit gameplay code during this session. The saved scene now includes the player's Audio Source, sound clip assignments, and scene particle references. Codex did not run compilation or Play mode or verify completion against a supplied rubric; a final Unity check should cover jumping and landing, both sounds, particle effects, death animation, stopped spawning and movement, obstacle cleanup, and the background loop.
 
-The obstacles initially spawned outside the camera view and stayed there because the prefab was missing MoveLeft. Codex identified the missing component, I added it in Unity, and I confirmed that the fix worked.
-
-Game over currently stops leftward movement, but spawning continues and Space can still trigger a jump when grounded. Obstacle cleanup is not implemented, so obstacles accumulate. Codex reviewed the saved changes and updated documentation without changing gameplay code or running compilation or Play mode. I still need to check Space jumping and landing, obstacle collisions and the Console message, stopped movement, continued spawning after game over, and a full background loop for visible seams in Unity. Before building, I need to replace `Assets/Scenes/SampleScene.unity` in Build Profiles with `Assets/Scenes/Prototype 3.unity`.
+Before building, I need to replace `Assets/Scenes/SampleScene.unity` in Build Profiles with `Assets/Scenes/Prototype 3.unity`. The current collision code can print the game-over message again on later collisions, and a Ground collision can restart the dirt particles after game over.
 
 ## Class repository
 
