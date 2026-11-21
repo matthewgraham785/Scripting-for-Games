@@ -119,13 +119,24 @@ I completed Prototype 4, a roll-the-ball prototype with enemy waves and a knockb
 
 Codex helped troubleshoot the camera setup, spawning, and powerup code, including helping edit an earlier version of the knockback logic. The saved collision handler is in `PlayerController.cs`. Codex reviewed the saved project for this README update. Before building, I need to replace `Assets/Scenes/SampleScene.unity` with `Assets/Scenes/Prototype 4.unity` in Build Profiles.
 
+## Challenge 4 for Scripting Class
+
+I keep this project in `Challenge 4 For Scripting Class/Challenge 4 For Scripting Class/`, using Unity 6000.4.0f1. I open `Assets/Challenge 4/Challenge 4.unity`.
+
+- I fixed enemy knockback so hits push enemies away from my ball. Picking up a powerup starts the five-second timer. When it ends, the stronger knockback and the indicator turn off.
+- I set waves to start at one enemy and wait until every enemy is gone before spawning the next wave. Each wave adds one enemy and increases enemy speed by 0.5. Enemies look up `Player Goal` by name.
+- I added a Spacebar turbo boost. The script can play a particle effect, and I still need to check the empty **Turbo Particles** field on the player in the saved scene.
+- I traced the camera tilt to the rolling ball passing its rotation to `Focal Point`. I moved `Focal Point` to the scene root and kept `Main Camera` under it. Both movement and camera rotation use the generated `InputSystem_Actions` class.
+
+Codex reviewed the saved scripts and scene for this documentation update. I still need to confirm which of the two objects named `Player Goal` the enemies target and check the turbo effect in Play mode. Before building, I need to select the Challenge 4 scene in Build Profiles.
+
 ## Class repository
 
 I keep all my GAM31000 projects in this one GitHub repository. My local repository root is Scripting for Games/. Each Unity project has its own subfolder and its own Unity Hub entry. For each new class prototype, I add a project folder here and a section to this README.
 
 ## Opening my projects
 
-I add each project separately in Unity Hub using Add > Add project from disk (or Locate). From my Scripting for Games repository root, I select `World for Scripting Class/`, `Prototype 1 For Scripting Class/`, or `Challenge 1 for Scripting Class/Challenge 1 for Scripting Class/`. For Prototype 2, I select `Prototype 2 For Scripting Class/Prototype 2 For Scripting for Games/`. For Challenge 2, I select `Challenge 2 For Scripting Class/Challenge 2 For Scripting Class/`. For Mod The Cube V1, I select `Mod The Cube V1/Mod The Cube V1/`. For Prototype 3, I select `Prototype 3 For Scripting Class/Prototype 3 For Scripting Class/`. For Challenge 3, I select `Challenge 3 for scripting class/Challenge 3 For Scripting Class/`. For Prototype 4, I select `Prototype 4 For Scripting Class/Prototype 4 For Scripting Class/`. All nine projects listed here specify Unity 6000.4.0f1. I keep the existing folder paths and use a separate Hub entry for each project.
+I add each project separately in Unity Hub using Add > Add project from disk (or Locate). From my Scripting for Games repository root, I select `World for Scripting Class/`, `Prototype 1 For Scripting Class/`, or `Challenge 1 for Scripting Class/Challenge 1 for Scripting Class/`. For Prototype 2, I select `Prototype 2 For Scripting Class/Prototype 2 For Scripting for Games/`. For Challenge 2, I select `Challenge 2 For Scripting Class/Challenge 2 For Scripting Class/`. For Mod The Cube V1, I select `Mod The Cube V1/Mod The Cube V1/`. For Prototype 3, I select `Prototype 3 For Scripting Class/Prototype 3 For Scripting Class/`. For Challenge 3, I select `Challenge 3 for scripting class/Challenge 3 For Scripting Class/`. For Prototype 4, I select `Prototype 4 For Scripting Class/Prototype 4 For Scripting Class/`. For Challenge 4, I select `Challenge 4 For Scripting Class/Challenge 4 For Scripting Class/`. All ten projects listed here specify Unity 6000.4.0f1. I keep the existing folder paths and use a separate Hub entry for each project.
 
 I keep shared instructions and this README at the repository root, along with one private, ignored learning log identifying each entry's project.
 
