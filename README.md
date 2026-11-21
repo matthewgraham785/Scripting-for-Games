@@ -111,13 +111,13 @@ Codex reviewed the saved scripts, scene, Unity version, and Git status and updat
 
 ## Prototype 4 for Scripting Class
 
-I keep this project in `Prototype 4 For Scripting Class/Prototype 4 For Scripting Class/`, using Unity 6000.4.0f1. I open `Assets/Scenes/Prototype 4.unity`.
+I completed Prototype 4, a roll-the-ball prototype with enemy waves and a knockback powerup. I keep the project in `Prototype 4 For Scripting Class/Prototype 4 For Scripting Class/`, using Unity 6000.4.0f1. I open `Assets/Scenes/Prototype 4.unity`.
 
-- **W/S** or **Up/Down Arrow** rolls the player ball forward or backward relative to the camera pivot. `PlayerController.cs` reads the vertical part of the Move action and applies force to the player Rigidbody along the pivot's forward direction.
-- **A/D** or **Left/Right Arrow** orbits the camera around the island and changes the direction the ball rolls when I press W or S. `RotateCamera.cs` turns `Focal Point`, which is at the scene origin with `Main Camera` parented beneath it.
-- `SpawnManager.cs` creates one `Enemy` prefab at scene start. `GenerateSpawnPosition()` picks random X and Z coordinates between -9 and 9, with Y set to 0. `Enemy.cs` applies force toward the player.
+- **W/S** or **Up/Down Arrow** rolls the ball forward or backward relative to the camera. **A/D** or **Left/Right Arrow** rotates the camera around the island and changes the direction the ball rolls.
+- I start with three enemies and one powerup. Enemies chase the player and disappear after falling below the island. Once all enemies are gone, the spawn manager adds another powerup and spawns the next wave. The saved wave sizes start at 3, then 2, then 3, and increase by one after that.
+- Picking up a powerup shows a ring and lets me knock enemies away on contact for seven seconds. The ring stays visible after the knockback expires in the saved version.
 
-Codex helped me troubleshoot the camera hierarchy, pivot position, enemy setup, and spawn helper braces, then reviewed the saved files for this README update. I still need to check the Console, camera orbit, ball movement, and enemy spawning and chasing in Play mode. Before building, I need to replace the `Assets/Scenes/SampleScene.unity` entry in Build Profiles with `Assets/Scenes/Prototype 4.unity`.
+Codex helped troubleshoot the camera setup, spawning, and powerup code, including helping edit an earlier version of the knockback logic. The saved collision handler is in `PlayerController.cs`. Codex reviewed the saved project for this README update. Before building, I need to replace `Assets/Scenes/SampleScene.unity` with `Assets/Scenes/Prototype 4.unity` in Build Profiles.
 
 ## Class repository
 
