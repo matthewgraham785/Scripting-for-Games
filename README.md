@@ -130,13 +130,24 @@ I keep this project in `Challenge 4 For Scripting Class/Challenge 4 For Scriptin
 
 Codex reviewed the saved scripts and scene for this documentation update. I still need to confirm which of the two objects named `Player Goal` the enemies target and check the turbo effect in Play mode. Before building, I need to select the Challenge 4 scene in Build Profiles.
 
+## Prototype 5 for Scripting Class
+
+I completed Prototype 5, a game where I click targets as they fly up from the bottom of the screen. I keep the project in `Prototype 5 For Scripting Class/Prototype 5 For Scripting Class/`, using Unity 6000.4.0f1. I open `Assets/Scenes/Prototype 5.unity`.
+
+- I choose **Easy**, **Medium**, or **Hard** on the title screen. Higher difficulties spawn targets more often after the first spawn.
+- I left-click good targets to earn points. Clicking a bad target costs one point. Missing a good target ends the round when it reaches `DestroyZone`.
+- **Restart** reloads the scene and takes me back to the title screen.
+
+Codex helped debug the DestroyZone trigger and the missing GameOver method. I found and fixed the title screen issue by putting it back under Canvas. Codex reviewed the saved project and updated this README. Before making a build, I need to select the Prototype 5 scene in Build Profiles.
+
+
 ## Class repository
 
 I keep all my GAM31000 projects in this one GitHub repository. My local repository root is Scripting for Games/. Each Unity project has its own subfolder and its own Unity Hub entry. For each new class prototype, I add a project folder here and a section to this README.
 
 ## Opening my projects
 
-I add each project separately in Unity Hub using Add > Add project from disk (or Locate). From my Scripting for Games repository root, I select `World for Scripting Class/`, `Prototype 1 For Scripting Class/`, or `Challenge 1 for Scripting Class/Challenge 1 for Scripting Class/`. For Prototype 2, I select `Prototype 2 For Scripting Class/Prototype 2 For Scripting for Games/`. For Challenge 2, I select `Challenge 2 For Scripting Class/Challenge 2 For Scripting Class/`. For Mod The Cube V1, I select `Mod The Cube V1/Mod The Cube V1/`. For Prototype 3, I select `Prototype 3 For Scripting Class/Prototype 3 For Scripting Class/`. For Challenge 3, I select `Challenge 3 for scripting class/Challenge 3 For Scripting Class/`. For Prototype 4, I select `Prototype 4 For Scripting Class/Prototype 4 For Scripting Class/`. For Challenge 4, I select `Challenge 4 For Scripting Class/Challenge 4 For Scripting Class/`. All ten projects listed here specify Unity 6000.4.0f1. I keep the existing folder paths and use a separate Hub entry for each project.
+I add each project separately in Unity Hub using Add > Add project from disk (or Locate). From my Scripting for Games repository root, I select `World for Scripting Class/`, `Prototype 1 For Scripting Class/`, or `Challenge 1 for Scripting Class/Challenge 1 for Scripting Class/`. For Prototype 2, I select `Prototype 2 For Scripting Class/Prototype 2 For Scripting for Games/`. For Challenge 2, I select `Challenge 2 For Scripting Class/Challenge 2 For Scripting Class/`. For Mod The Cube V1, I select `Mod The Cube V1/Mod The Cube V1/`. For Prototype 3, I select `Prototype 3 For Scripting Class/Prototype 3 For Scripting Class/`. For Challenge 3, I select `Challenge 3 for scripting class/Challenge 3 For Scripting Class/`. For Prototype 4, I select `Prototype 4 For Scripting Class/Prototype 4 For Scripting Class/`. For Challenge 4, I select `Challenge 4 For Scripting Class/Challenge 4 For Scripting Class/`. For Prototype 5, I select `Prototype 5 For Scripting Class/Prototype 5 For Scripting Class/`. All eleven projects listed here specify Unity 6000.4.0f1. I keep the existing folder paths and use a separate Hub entry for each project.
 
 I keep shared instructions and this README at the repository root, along with one private, ignored learning log identifying each entry's project.
 
