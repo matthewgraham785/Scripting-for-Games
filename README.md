@@ -18,13 +18,13 @@ The goal was to get our feet wet and start coding: create a C# script, attach it
 
 I keep this Unity prototype in `Prototype 1 For Scripting Class/`, separate from my earlier project. It uses Unity 6000.4.0f1, the course starter assets, and `Assets/Scenes/Prototype 1.unity`.
 
-I have added vehicle movement and a following camera while working through a tutorial:
+I added a second camera to follow the vehicle. Both `Main Camera` and `Secondary Camera` use `FollowPlayer.cs` to update their position in `LateUpdate()`. I can adjust each camera's world-space offset in the Inspector. The main camera uses `(0, 5, -10)` and the second camera uses `(0.21, 4.98, -0.21)`.
 
-- `PlayerController.cs` enables an Input System action in `Start()` and reads its `Vector2` value in `Update()`. W/S moves the vehicle forward/backward along its local Z axis, and A/D rotates it around its local Y axis. Both movements use `Time.deltaTime`.
-- The saved scene has a WASD 2D Vector binding on `MoveAction`, with `speed` and `turnSpeed` both set to 5 in the Inspector.
-- `FollowPlayer.cs` is attached to `Main Camera`, with its `player` field assigned to the vehicle. It updates the camera position in `LateUpdate()` using a fixed world-space offset of `(0, 5, -10)`.
+- I use **W/S** to drive forward and backward and **A/D** to steer. The saved `Move` action binds WASD as a 2D Vector. `PlayerController.cs` reads it in `FixedUpdate()`, with speed and turn speed both set to 10 in the scene.
+- Both cameras are enabled and use the same full-screen viewport. I still need to check which view appears in Play mode and look for an Audio Listener warning, since both cameras have one enabled.
+- I still need to test WASD because the script no longer calls `MoveAction.Enable()`. I also need to replace the missing `Assets/Scenes/SampleScene.unity` entry with `Assets/Scenes/Prototype 1.unity` in Build Profiles before building.
 
-This is my save point before the next tutorial part. I still need to check the Console, WASD movement, steering, and camera follow in Unity; Codex reviewed the saved code and scene but did not run compilation or Play mode. The build scene list still points to the missing `Assets/Scenes/SampleScene.unity`. Before building, I need to replace that entry with `Assets/Scenes/Prototype 1.unity` in Build Profiles.
+Codex reviewed the saved scripts and scene for this update. I still need to verify compilation and gameplay in Unity.
 
 ## Challenge 1 for Scripting Class - Plane challenge
 

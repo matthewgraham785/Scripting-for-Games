@@ -3,21 +3,19 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     // Movement tuning (editable in Inspector)
-    public float speed = 5.0f;
-    public float turnSpeed = 5.0f;
+    [SerializeField]
+    private float speed = 5.0f;
+    [SerializeField]
+    private float turnSpeed = 5.0f;
     // Input action exposed in Inspector (WASD)
-    public InputAction MoveAction;
+    [SerializeField]
+    private InputAction MoveAction;
     // Current input value (x=left/right, y=forward/backward) kept private for internal use
-    public Vector2 moveInput;
+    private Vector2 moveInput;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-      //Enable the MoveAction so it starts reading input
-       MoveAction.Enable(); 
-    }
-
+    
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
       //Read the 2d vector from the MoveAction (x: Horizontal, y: Vertical)
       moveInput = MoveAction.ReadValue<Vector2>();
