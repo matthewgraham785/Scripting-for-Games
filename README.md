@@ -21,10 +21,10 @@ I keep this Unity prototype in `Prototype 1 For Scripting Class/`, separate from
 I added a second camera to follow the vehicle. Both `Main Camera` and `Secondary Camera` use `FollowPlayer.cs` to update their position in `LateUpdate()`. I can adjust each camera's world-space offset in the Inspector. The main camera uses `(0, 5, -10)` and the second camera uses `(0.21, 4.98, -0.21)`.
 
 - I use **W/S** to drive forward and backward and **A/D** to steer. The saved `Move` action binds WASD as a 2D Vector. `PlayerController.cs` reads it in `FixedUpdate()`, with speed and turn speed both set to 10 in the scene.
-- Both cameras are enabled and use the same full-screen viewport. I still need to check which view appears in Play mode and look for an Audio Listener warning, since both cameras have one enabled.
+- I press **C** to switch between the two vehicle cameras. The scene's Camera Manager runs CameraSwitcher.cs, which starts on Main Camera and makes one camera GameObject active at a time.
 - I still need to test WASD because the script no longer calls `MoveAction.Enable()`. I also need to replace the missing `Assets/Scenes/SampleScene.unity` entry with `Assets/Scenes/Prototype 1.unity` in Build Profiles before building.
 
-Codex reviewed the saved scripts and scene for this update. I still need to verify compilation and gameplay in Unity.
+I used ChatGPT as required by the camera-switching assignment. I asked how to switch between two Unity cameras with the C key, then added the code and configured the scene myself. I still need to verify compilation and camera switching in Unity.
 
 ## Challenge 1 for Scripting Class - Plane challenge
 
