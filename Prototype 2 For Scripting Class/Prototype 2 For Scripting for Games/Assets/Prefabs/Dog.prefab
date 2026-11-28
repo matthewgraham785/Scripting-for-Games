@@ -4607,9 +4607,9 @@ GameObject:
   - component: {fileID: 6128813865113119882}
   - component: {fileID: 8537791550745849879}
   - component: {fileID: 2225876870190477906}
-  - component: {fileID: 7909535270672658876}
   - component: {fileID: 596548734093182943}
-  - component: {fileID: 7071264202654981004}
+  - component: {fileID: 6340271287054610719}
+  - component: {fileID: 4892199628244921231}
   m_Layer: 0
   m_Name: Dog
   m_TagString: Untagged
@@ -4704,18 +4704,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoveForward
   moveSpeed: 5
---- !u!114 &7909535270672658876
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6774699735695136187}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0029670085115544980be1c5f8c69bc8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DestroyOutOfBounds
 --- !u!65 &596548734093182943
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4737,7 +4725,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.14, y: 0.24, z: 0.31}
   m_Center: {x: 0, y: 0.1, z: 0.03}
---- !u!114 &7071264202654981004
+--- !u!114 &6340271287054610719
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4746,7 +4734,19 @@ MonoBehaviour:
   m_GameObject: {fileID: 6774699735695136187}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6989790674641564c96fa517eb15eee2, type: 3}
+  m_Script: {fileID: 11500000, guid: 2c52ee72091692143869a36cdefe1fd7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DestroyOutOfBounds
+--- !u!114 &4892199628244921231
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6774699735695136187}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81e62e9a8a22fac478a927ce940e28f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DetectCollisions
 --- !u!1 &6779200881618702131

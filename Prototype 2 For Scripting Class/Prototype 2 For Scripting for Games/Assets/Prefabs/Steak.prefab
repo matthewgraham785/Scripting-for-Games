@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 7859575854866787140}
   - component: {fileID: 4584279049506875717}
   - component: {fileID: 3630724720105318822}
-  - component: {fileID: 681491887802142208}
   - component: {fileID: 1944180459554279554}
   - component: {fileID: -8945910641135317153}
+  - component: {fileID: 3996028461819244763}
   m_Layer: 0
   m_Name: Steak
   m_TagString: Untagged
@@ -107,18 +107,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoveForward
   moveSpeed: 40
---- !u!114 &681491887802142208
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9115113451786033924}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0029670085115544980be1c5f8c69bc8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DestroyOutOfBounds
 --- !u!65 &1944180459554279554
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -167,3 +155,15 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &3996028461819244763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9115113451786033924}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c52ee72091692143869a36cdefe1fd7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DestroyOutOfBounds
