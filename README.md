@@ -154,13 +154,23 @@ When the scene starts, `CongratScript.cs` displays "Congratulations!" and starts
 
 Codex reviewed the saved project and helped update this README.
 
+## Counting Prototype for Scripting Class
+
+I started with the counting sample scene from class and turned it into Core Catch, a timed game where I move a bin to catch falling cores. I open the inner `Counting Prototype For Scripting Class/Counting Prototype For Scripting Class/` folder in Unity Hub with Unity 6000.4.0f1, then open `Assets/CoreCatch.unity`.
+
+- I use the **Left Arrow** and **Right Arrow** keys to move the bin under three drop points. The spawner picks a random drop point for each core.
+- Each core I catch adds one to the on-screen count. Cores that hit the floor are removed.
+- I have 30 seconds to catch as many cores as I can. When time runs out, spawning and scoring stop, and **Restart** appears so I can start a fresh round.
+
+I have Core Catch enabled in Build Profiles. Codex reviewed the saved scripts and scene and helped write this section.
+
 ## Class repository
 
 I keep all my GAM31000 projects in this one GitHub repository. My local repository root is Scripting for Games/. Each Unity project has its own subfolder and its own Unity Hub entry. For each new class prototype, I add a project folder here and a section to this README.
 
 ## Opening my projects
 
-I add each project separately in Unity Hub using Add > Add project from disk (or Locate). From my Scripting for Games repository root, I select `World for Scripting Class/`, `Prototype 1 For Scripting Class/`, or `Challenge 1 for Scripting Class/Challenge 1 for Scripting Class/`. For Prototype 2, I select `Prototype 2 For Scripting Class/Prototype 2 For Scripting for Games/`. For Challenge 2, I select `Challenge 2 For Scripting Class/Challenge 2 For Scripting Class/`. For Mod The Cube V1, I select `Mod The Cube V1/Mod The Cube V1/`. For Prototype 3, I select `Prototype 3 For Scripting Class/Prototype 3 For Scripting Class/`. For Challenge 3, I select `Challenge 3 for scripting class/Challenge 3 For Scripting Class/`. For Prototype 4, I select `Prototype 4 For Scripting Class/Prototype 4 For Scripting Class/`. For Challenge 4, I select `Challenge 4 For Scripting Class/Challenge 4 For Scripting Class/`. For Prototype 5, I select `Prototype 5 For Scripting Class/Prototype 5 For Scripting Class/`. For Challenge 5, I select `Challenge 5 for Scripting Class/Challenge 5 For Scripting Class/`. For Debug The App, I select `DebugTheApp/Debug The App/`. All thirteen projects listed here specify Unity 6000.4.0f1. I keep the existing folder paths and use a separate Hub entry for each project.
+I add each project separately in Unity Hub using Add > Add project from disk (or Locate). From my Scripting for Games repository root, I select `World for Scripting Class/`, `Prototype 1 For Scripting Class/`, or `Challenge 1 for Scripting Class/Challenge 1 for Scripting Class/`. For Prototype 2, I select `Prototype 2 For Scripting Class/Prototype 2 For Scripting for Games/`. For Challenge 2, I select `Challenge 2 For Scripting Class/Challenge 2 For Scripting Class/`. For Mod The Cube V1, I select `Mod The Cube V1/Mod The Cube V1/`. For Prototype 3, I select `Prototype 3 For Scripting Class/Prototype 3 For Scripting Class/`. For Challenge 3, I select `Challenge 3 for scripting class/Challenge 3 For Scripting Class/`. For Prototype 4, I select `Prototype 4 For Scripting Class/Prototype 4 For Scripting Class/`. For Challenge 4, I select `Challenge 4 For Scripting Class/Challenge 4 For Scripting Class/`. For Prototype 5, I select `Prototype 5 For Scripting Class/Prototype 5 For Scripting Class/`. For Challenge 5, I select `Challenge 5 for Scripting Class/Challenge 5 For Scripting Class/`. For Debug The App, I select `DebugTheApp/Debug The App/`. For Core Catch, I select `Counting Prototype For Scripting Class/Counting Prototype For Scripting Class/`. All fourteen projects listed here specify Unity 6000.4.0f1. I keep the existing folder paths and use a separate Hub entry for each project.
 
 I keep shared instructions and this README at the repository root, along with one private, ignored learning log identifying each entry's project.
 
