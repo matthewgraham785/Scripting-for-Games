@@ -194,3 +194,10 @@ For the between-sessions lesson, I followed the walkthrough for `[System.Seriali
 I built my Week 7 data persistence exercise in a separate Git repository for SimpleBreakout. My local Unity project is in `Junior Programmer Starter Files/Data Persistence Package/`. I added a start menu that carries the player name into gameplay and used PlayerPrefs to preserve the best score and its player's name across sessions.
 
 Codex helped me set up the separate repository, check what belonged in each repository, review my saved Unity files, and prepare the Week 7 commits and README updates.
+
+### Week 7 submission links
+
+- [Mission 7 Unity sample](https://github.com/matthewgraham785/Mission-7-Sample-Submission)
+- [SimpleBreakout data persistence exercise](https://github.com/matthewgraham785/Data-Persistence-Package)
+
+I included this [Scripting for Games repository](https://github.com/matthewgraham785/Scripting-for-Games) as my class portfolio. Codex helped me prepare the dedicated Mission 7 repo from my class project history and check which files and commits belonged in each submission.
