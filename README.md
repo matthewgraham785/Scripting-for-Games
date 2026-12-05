@@ -186,3 +186,5 @@ I started with Unity Learn’s scene flow and data persistence sample. I open `J
 In the Menu scene, I connected **Start** to `MenuUIHandler.StartNew()`, which loads the Main scene. Codex checked the saved button connection and scene order.
 
 For the between-scenes lesson, I reworked the team color persistence code while following Unity Learn. The saved project uses `MainManager` to carry the selected color from the menu to the main scene. The starter already included that behavior, and the saved Unity files matched the earlier checkpoint. I still need to verify the color carries over in Play Mode.
+
+For the between-sessions lesson, I followed the walkthrough for `[System.Serializable]`, `SaveColor()`, and `LoadColor()`. I used Exit after choosing blue and confirmed that blue returned when I restarted. I repeated the test with green and confirmed that green returned. Codex checked the saved scripts and recorded my test results in Git at my request.
