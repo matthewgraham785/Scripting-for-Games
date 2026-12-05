@@ -188,3 +188,9 @@ In the Menu scene, I connected **Start** to `MenuUIHandler.StartNew()`, which lo
 For the between-scenes lesson, I reworked the team color persistence code while following Unity Learn. The saved project uses `MainManager` to carry the selected color from the menu to the main scene. The starter already included that behavior, and the saved Unity files matched the earlier checkpoint. I still need to verify the color carries over in Play Mode.
 
 For the between-sessions lesson, I followed the walkthrough for `[System.Serializable]`, `SaveColor()`, and `LoadColor()`. I used Exit after choosing blue and confirmed that blue returned when I restarted. I repeated the test with green and confirmed that green returned. Codex checked the saved scripts and recorded my test results in Git at my request.
+
+### Week 7 SimpleBreakout data persistence exercise
+
+I built my Week 7 data persistence exercise in a separate Git repository for SimpleBreakout. My local Unity project is in `Junior Programmer Starter Files/Data Persistence Package/`. I added a start menu that carries the player name into gameplay and used PlayerPrefs to preserve the best score and its player's name across sessions.
+
+Codex helped me set up the separate repository, check what belonged in each repository, review my saved Unity files, and prepare the Week 7 commits and README updates.
